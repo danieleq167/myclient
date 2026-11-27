@@ -1,0 +1,23 @@
+package pl.client.module;
+
+import pl.client.module.impl.*;
+import java.util.ArrayList;
+import java.util.List;
+
+public class ModuleManager {
+    private final List<Module> modules = new ArrayList<>();
+
+    public ModuleManager() {
+        modules.add(new KillAura());
+        modules.add(new Fullbright());
+        modules.add(new PlayerESP());
+    }
+
+    public List<Module> all() { return modules; }
+
+    public List<Module> byCategory(Category c) {
+        List<Module> out = new ArrayList<>();
+        for (Module m : modules) if (m.category == c) out.add(m);
+        return out;
+    }
+}
